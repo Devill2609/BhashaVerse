@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhasha Verse - Discover Indian Languages</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Auth View (Login/Signup) -->
+    <section id="view-auth" class="auth-section active">
+        <div class="auth-card card">
+            <div class="auth-header">
+                <i class="fa-solid fa-om logo-icon" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <h2>Welcome to Bhasha<span>Verse</span></h2>
+                <p id="auth-subtitle">Login to continue your language journey</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="login-pass">Password</label>
+                    <input type="password" id="login-pass" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-4">Login</button>
+
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+
+                <button type="button" class="btn btn-google w-100" id="google-login-btn">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg"
+                        alt="Google Logo" style="width: 20px; height: 20px; margin-right: 10px;">
+                    Continue with Google
+                </button>
+
+                <div class="auth-switch mt-3">
+                    Don't have an account? <span id="to-signup">Sign up</span>
+                </div>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signup-form" class="auth-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="signup-pass">Password</label>
+                    <input type="password" id="signup-pass" required placeholder="Create a password">
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-4">Sign Up</button>
+
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+
+                <button type="button" class="btn btn-google w-100" id="google-signup-btn">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg"
+                        alt="Google Logo" style="width: 20px; height: 20px; margin-right: 10px;">
+                    Continue with Google
+                </button>
+
+                <div class="auth-switch mt-3">
+                    Already have an account? <span id="to-login">Login</span>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- App Container -->
+    <div id="app-container" class="app-container" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-om logo-icon"></i>
+                    <h2>Bhasha<span>Verse</span></h2>
+                </div>
+                <button id="close-sidebar-btn" class="mobile-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-view="dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#languages" class="nav-item" data-view="languages">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Languages</span>
+                </a>
+                <a href="#learning" class="nav-item" data-view="learning">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Learning Path</span>
+                </a>
+                <a href="#ai-tutor" class="nav-item" data-view="ai-tutor">
+                    <a href="#ai-tutor" class="nav-item" data-view="ai-tutor">
+                        <i class="fa-solid fa-brain"></i>
+                        <span>AI Tutor</span>
+                    </a>
+                    <a href="#translator" class="nav-item" data-view="translator">
+                        <i class="fa-solid fa-language"></i>
+                        <span>Translator</span>
+                    </a>
+            </nav>
+
+            <div class="nav-footer">
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="open-sidebar-btn" class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search languages, lessons...">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div class="streak-badge" title="Daily Streak">
+                        <i class="fa-solid fa-fire has-streak"></i>
+                        <span id="header-streak">0</span>
+                    </div>
+                    <div class="user-profile" id="profile-dropdown-trigger" style="cursor: pointer;"
+                        title="Edit Profile">
+                        <img src="" alt="Profile" id="header-avatar" style="display: none;">
+                        <div id="header-avatar-placeholder" class="avatar-placeholder"><i class="fa-solid fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div class="views-wrapper">
+
+                <!-- View: Dashboard -->
+                <section id="view-dashboard" class="view active">
+                    <div class="welcome-banner">
+                        <div class="banner-content">
+                            <h1 id="dash-greeting">Namaste, <span id="dash-name">User</span>!</h1>
+                            <p>Ready to continue your language journey? You're doing great!</p>
+                            <button class="btn btn-primary mt-3" id="resume-btn">Resume Lesson</button>
+                        </div>
+                        <div class="banner-image">
+                            <!-- Placeholder for an illustration -->
+                            <i class="fa-solid fa-book-open-reader banner-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid mt-4">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
+                            <div class="stat-details">
+                                <h3>Total XP</h3>
+                                <p id="stat-xp">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-a"></i></div>
+                            <div class="stat-details">
+                                <h3>Words Learned</h3>
+                                <p id="stat-words">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-bullseye"></i></div>
+                            <div class="stat-details">
+                                <h3>Accuracy</h3>
+                                <p id="stat-accuracy">0%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid mt-4">
+                        <div class="card achievements-card">
+                            <h2>Recent Achievements</h2>
+                            <div class="achievements-list" id="dash-achievements">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                        <div class="card progress-card">
+                            <h2>Weekly Progress</h2>
+                            <div class="chart-container">
+                                <!-- Simple CSS visual bar chart -->
+                                <div class="bar-chart">
+                                    <div class="bar-wrapper">
+                                        <div class="bar" style="height: 40%"></div><span>M</span>
+                                    </div>
+                                    <div class="bar-wrapper">
+                                        <div class="bar" style="height: 70%"></div><span>T</span>
+                                    </div>
+                                    <div class="bar-wrapper">
+                                        <div class="bar" style="height: 90%; background: var(--primary);"></div>
+                                        <span>W</span>
+                                    </div>
+                                    <div class="bar-wrapper">
+                                        <div class="bar" style="height: 30%"></div><span>T</span>
+                                    </div>
+                                    <div class="bar-wrapper">
+                                        <div class="bar" style="height: 0%"></div><span>F</span>
+                                    </div>
+                                    <div class="bar-wrapper">
+                                        <div class="bar" style="height: 0%"></div><span>S</span>
+                                    </div>
+                                    <div class="bar-wrapper">
+                                        <div class="bar" style="height: 0%"></div><span>S</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- View: Languages -->
+                <section id="view-languages" class="view">
+                    <div class="page-header">
+                        <h2>Explore Indian Languages</h2>
+                        <p>Select a state to discover native languages and regional dialects.</p>
+                    </div>
+
+                    <div class="states-grid mt-4" id="states-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- View: Learning -->
+                <section id="view-learning" class="view">
+                    <div class="page-header">
+                        <h2>Learning Path: <span id="learning-lang-title">Marathi</span></h2>
+                        <p>Structured lessons from beginner to advanced.</p>
+                    </div>
+
+                    <div class="timeline-container mt-4" id="lessons-timeline">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- View: AI Tutor -->
+                <section id="view-ai-tutor" class="view">
+                    <div class="chat-container card">
+                        <div class="chat-header">
+                            <div class="ai-avatar">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div class="ai-info">
+                                <h3>Bhasha Verse AI Tutor</h3>
+                                <p>Always here to help you practice</p>
+                            </div>
+                            <div class="chat-actions">
+                                <button class="icon-btn" title="Clear Chat"><i
+                                        class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="chat-messages" id="chat-messages">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <div class="chat-input-area">
+                            <button class="voice-btn" id="voice-record-btn" title="Hold to Speak">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
+                            <input type="text" id="chat-input"
+                                placeholder="Type your message in English or regional language...">
+                            <button class="send-btn" id="send-msg-btn">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="voice-feedback" id="voice-feedback">
+                            Listening... Speak now.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- View: Translator -->
+                <section id="view-translator" class="view">
+                    <div class="page-header">
+                        <h2>Regional Translator</h2>
+                        <p>Translate text between English/Hindi and dozens of local Indian languages instantly.</p>
+                    </div>
+
+                    <div class="translator-container mt-4">
+                        <div class="translator-panel source-panel card">
+                            <div class="panel-header">
+                                <label for="source-lang-select"><i class="fa-solid fa-comment-dots"></i> Translate
+                                    From</label>
+                                <select id="source-lang-select" class="language-select">
+                                    <option value="english" selected>English</option>
+                                    <option value="hindi">Hindi</option>
+                                </select>
+                            </div>
+                            <textarea id="source-text" class="translation-textarea" placeholder="Type your text here..."
+                                spellcheck="false"></textarea>
+                        </div>
+
+                        <div class="translator-action">
+                            <button id="translate-btn" class="btn btn-primary btn-round" title="Translate">
+                                <i class="fa-solid fa-right-left"></i> Translate
+                            </button>
+                        </div>
+
+                        <div class="translator-panel target-panel card">
+                            <div class="panel-header">
+                                <label for="target-lang-select"><i class="fa-solid fa-volume-high"></i> Translate
+                                    To</label>
+                                <select id="target-lang-select" class="language-select">
+                                    <option value="marathi" selected>Marathi</option>
+                                    <!-- Populated dynamically by app.js -->
+                                </select>
+                            </div>
+                            <textarea id="target-text" class="translation-textarea"
+                                placeholder="Translation will appear here..." readonly></textarea>
+                            <div class="translator-footer">
+                                <button class="icon-btn" title="Copy Translation" id="copy-translation-btn">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Profile Edit Modal -->
+    <div id="profile-modal" class="modal-overlay">
+        <div class="modal-content card">
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <button id="close-profile-btn" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <form id="profile-form">
+                <div class="profile-avatar-preview">
+                    <img src="" alt="Preview" id="profile-preview-img" style="display:none;">
+                    <div id="profile-preview-placeholder" class="avatar-placeholder preview"><i
+                            class="fa-solid fa-user"></i></div>
+                </div>
+
+                <div class="form-group mt-3">
+                    <label for="edit-profile-name">Full Name</label>
+                    <input type="text" id="edit-profile-name" required placeholder="Update your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-profile-pic">Profile Picture</label>
+                    <input type="file" id="edit-profile-pic" accept="image/*" class="file-input">
+                    <small class="form-text text-muted">Leave empty to use a blank profile picture.</small>
+                </div>
+
+                <div class="modal-actions mt-4">
+                    <button type="button" class="btn" id="remove-pic-btn"
+                        style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">Remove Pic</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script references -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"
+        integrity="sha512-wC/cunGGDjXSl9OHweO0RuZgO53SXRZ73x8-0qjEa1R+yE1tq8fH+Bf0Q5yI0X/e/TXXaWlU6B146iP4zE7zUQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

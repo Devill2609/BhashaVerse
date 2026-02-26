@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String   @id @default(uuid())
+  email              String   @unique
+  name               String
+  password           String
+  avatarData         String?  // Storing base64 profile image for MVP convenience
+  xp                 Int      @default(0)
+  streak             Int      @default(0)
+  accuracy           Int      @default(0)
+  wordsLearned       Int      @default(0)
+  recentAchievements String   @default("[]") // JSON stringified array
+  createdAt          DateTime @default(now())
+}
